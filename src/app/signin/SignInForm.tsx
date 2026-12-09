@@ -112,6 +112,7 @@ export function SignInForm({ errorMessage }: { errorMessage?: string }) {
         name="email"
         type="email"
         required
+        maxLength={255}
         autoComplete="email"
         placeholder="you@example.com"
         className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-200 dark:border-slate-700 dark:bg-slate-950"
