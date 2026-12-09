@@ -9,8 +9,9 @@ leave with a durable mental model you can redeploy without the notes.
 > **Status:** 🟢 **Course content complete — all 6 modules + capstone shipped** (43 lessons,
 > runnable examples, 50 offline tests). Video is fully **scripted** (43 word-for-word scripts in
 > each module's `video/`) but **not yet recorded** — recording is gated on operator approval of the
-> recording stack (`plans/user-tasks/07-recording-stack.md`). The landing page flips 🟡→🟢 once the
-> video lands.
+> recording stack (`plans/user-tasks/07-recording-stack.md`). The landing page at
+> brandanthonymcdonald.com/learn/foundation-reflection-loops has shown the course as 🟢 Live since
+> 2026-12-09, with a note that the videos are not recorded yet; the video is embedded there once it lands.
 
 ---
 
