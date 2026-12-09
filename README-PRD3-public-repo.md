@@ -19,7 +19,6 @@ The agent researches the location with a web search tool, drafts an objectives-f
 This repo demonstrates three LangGraph patterns: reflection loops, rubric-as-eval, and bounded cyclic graphs.
 
 Companion 4-lesson course (Module 3 of the series): [livelongworkfree.com/course/reflection](https://livelongworkfree.com/course/reflection)
-Companion podcast (S1E2, coming after S1E1): [livelongworkfree.com/podcast](https://livelongworkfree.com/podcast)
 Sister projects in the same curriculum: [Triage Agent](https://github.com/dapperAuteur/witus-triage-agent), [Multi-Agent Coach](https://github.com/dapperAuteur/centenarian-coach-multiagent)
 
 ---
@@ -305,7 +304,6 @@ Track progress in [Issues](./issues). PRs not currently accepted; this is a port
 - **Triage Agent (single-agent, human-in-the-loop):** [github.com/dapperAuteur/witus-triage-agent](https://github.com/dapperAuteur/witus-triage-agent)
 - **Multi-Agent Coach (supervisor + specialists):** [github.com/dapperAuteur/centenarian-coach-multiagent](https://github.com/dapperAuteur/centenarian-coach-multiagent)
 - **Honest model comparison:** [Gemini vs Claude SWOT](https://brandanthonymcdonald.com/blog/gemini-vs-claude-swot)
-- **Podcast:** [Live Long. Work Free.](https://livelongworkfree.com/podcast)
 - **4-lesson sister course (triage agent):** [livelongworkfree.com/course/triage](https://livelongworkfree.com/course/triage)
 - **5-lesson sister course (multi-agent):** [livelongworkfree.com/course/multi-agent](https://livelongworkfree.com/course/multi-agent)
 - **4-lesson course for this repo:** [livelongworkfree.com/course/reflection](https://livelongworkfree.com/course/reflection)
@@ -329,7 +327,6 @@ If you are building any content pipeline where quality matters more than speed a
 Brand Anthony McDonald. Solo builder. Operator of the WitUS ecosystem. Trained actor, working educator, sometimes a broadcast-team contractor at the Indianapolis Motor Speedway. Based in Indianapolis.
 
 - Blog: [brandanthonymcdonald.com](https://brandanthonymcdonald.com)
-- Podcast: [livelongworkfree.com](https://livelongworkfree.com)
 - LinkedIn: [linkedin.com/in/brandanthonymcdonald](https://linkedin.com/in/brandanthonymcdonald)
 - Email: a@awews.com
 
