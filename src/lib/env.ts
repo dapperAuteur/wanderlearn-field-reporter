@@ -40,7 +40,7 @@ const EnvSchema = z.object({
       "together",
     ])
     .optional(),
-  /** Comma-separated fallback chain for `buildChatModelWithFallback`. When
+  /** Comma-separated fallback chain for `buildStructuredModelWithFallback`. When
    *  the primary throws, LangChain's withFallbacks tries each in order. */
   FIELD_REPORTER_FALLBACK_PROVIDERS: z.string().optional(),
   /** Tavily key for the `webSearch` tool (wired Day 3). */

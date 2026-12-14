@@ -15,7 +15,7 @@
  */
 import { rubric, RUBRIC_CRITERIA, isPassing } from "../rubric";
 import { RubricScoresSchema, type RubricScores } from "../schemas";
-import { buildChatModelWithFallback } from "../with-fallback";
+import { buildStructuredModelWithFallback } from "../with-fallback";
 import type { FieldReportState, FieldReportStateUpdate } from "../state";
 
 const SYSTEM_PROMPT = `You are a strict lesson reviewer for Wanderlearn. Score the \
@@ -70,12 +70,14 @@ export async function critique(
 
   let rubricScores: RubricScores;
   try {
-    const model = (
-      await buildChatModelWithFallback({
+    const model = await buildStructuredModelWithFallback(
+      {
         provider: state.llmProvider,
         temperature: 0,
-      })
-    ).withStructuredOutput(RubricScoresSchema, { name: "score_rubric" });
+      },
+      RubricScoresSchema,
+      { name: "score_rubric" },
+    );
     rubricScores = (await model.invoke([
       ["system", SYSTEM_PROMPT],
       [
