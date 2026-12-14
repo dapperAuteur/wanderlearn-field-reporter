@@ -14,6 +14,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { after } from "next/server";
 import { getEnv } from "@/lib/env";
+import { isInboxEmail } from "@/lib/inbox-contract";
 import { submitToInbox } from "@/lib/submit-to-inbox";
 import { addToWaitlist } from "@/lib/waitlist";
 import { endSession } from "./dal";
@@ -62,6 +63,12 @@ export async function requestLoginLink(
   if (!email) {
     return { status: "error", message: "Enter an email address." };
   }
+  // The WitUS Inbox's own email rule (zod 4 email, max 255). An address that
+  // fails it would be stored on the waitlist and then refused by the Inbox, so
+  // say so here, before the denied step carries it forward.
+  if (!isInboxEmail(email)) {
+    return { status: "error", message: "Enter a valid email address." };
+  }
 
   const admin = getEnv().ADMIN_EMAIL?.trim().toLowerCase();
   if (!admin || email !== admin) {
@@ -91,11 +98,21 @@ export async function joinWaitlist(
   if (!email) {
     return { status: "error", message: "We lost your email. Start over." };
   }
+  // Checked again here: the address rides in a hidden input, and a direct
+  // Server Action POST never passes through requestLoginLink or the browser.
+  if (!isInboxEmail(email)) {
+    return {
+      status: "error",
+      message: "That email address is not valid. Start over with a different one.",
+    };
+  }
   try {
     await addToWaitlist(email);
-    // Fire-and-forget after the user-facing response renders — the WitUS Inbox
+    // Fire-and-forget after the user-facing response renders: the WitUS Inbox
     // receives the same signup so BAM can triage and reply from the central
     // triage queue. Skipped when INBOX_* env vars are unset (dev-log fallback).
+    // submitToInbox logs a refusal or a thrown fetch with form_type and status;
+    // the waitlist_signups row above stays the copy of record.
     after(async () => {
       await submitToInbox({
         form_type: "waitlist-signup",
@@ -109,7 +126,11 @@ export async function joinWaitlist(
     });
     return { status: "waitlisted" };
   } catch (err) {
-    console.error("[waitlist] failed to add signup:", err);
+    // Not the error itself: a failed insert's message echoes its params, which
+    // here is the visitor's email address.
+    console.error("[waitlist] failed to add signup", {
+      error: err instanceof Error ? err.name : typeof err,
+    });
     return { status: "error", message: "Could not add you. Try again." };
   }
 }
