@@ -9,7 +9,7 @@
  * dashboard — no redeploy needed.
  *
  * `state.llmProvider` flows in from the capture form's picker; each node
- * passes it into `buildChatModelWithFallback`. With no operator pick and no
+ * passes it into `buildStructuredModelWithFallback`. With no operator pick and no
  * env override, the admin-stored default applies.
  */
 import { ChatAnthropic } from "@langchain/anthropic";
