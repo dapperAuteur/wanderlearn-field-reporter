@@ -184,6 +184,7 @@ optional and its tool fails soft when absent.
 | `npm test` | Vitest run |
 | `npm run db:generate` | Generate the Drizzle migration from `src/db/schema.ts` |
 | `npm run db:migrate` | Apply migrations (needs `STORAGE_DATABASE_URL`) |
+| `npm run db:migrate:prod` | Apply migrations to the database in `STORAGE_DATABASE_URL_UNPOOLED` from the environment only (CI runs it on merge; see [docs/01-operations.md](docs/01-operations.md)) |
 
 ## Project layout
 
